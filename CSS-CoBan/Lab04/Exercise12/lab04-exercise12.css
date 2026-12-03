@@ -1,0 +1,44 @@
+header, footer {
+    color: white;
+    background-color: #213643;
+    padding: 0.5em 1em;
+}
+
+nav {
+    background-color: #728B96;
+    padding: 0.25em 1em;
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    list-style: none;
+    display: inline;
+    margin-right: 1em;
+}
+
+h1, h2, h3 {
+    font-family: Lobster, Georgia, Cambria, "Times New Roman", serif;
+}
+
+h1 { font-size: 250%; }
+h2 { font-size: 150%; }
+h3 { font-size: 125%; }
+
+body {
+    font-family: Lato, Helvetica, Arial, sans-serif;
+    margin: 0;
+}
+
+#reviews {
+    border-bottom: solid 3pt #213643;
+    color: #ed8030;
+}
+
+.first {
+    color: #728B96;
+    font-style: italic;
+}
