@@ -1,4 +1,4 @@
-document.write("this text was written from JS");
+doccumment.write("this text was written from JS");
 var count = 1;
 document.write(" Count = " + count);
 count++;
