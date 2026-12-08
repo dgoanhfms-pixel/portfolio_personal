@@ -1,1 +1,366 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Labs | Dương Thị Kim Oanh</title>
+<style>
+:root {
+  --green: #304b3b;
+  --sage: #80977a;
+  --cream: #f5f3eb;
+  --white: #fffefa;
+  --ink: #26332b;
+  --muted: #778078;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.75;
+}
+nav {
+  background:var(--white);
+  padding:17px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #e4e5dc;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.brand {
+  color:var(--green);
+  font-weight:bold;
+  letter-spacing:2px;
+  font-size:15px;
+}
+nav a {
+  color:var(--green);
+  text-decoration:none;
+  font-size:13px;
+  margin-left:18px;
+}
+.hero {
+  background:var(--green);
+  color:white;
+  padding:85px 8% 75px;
+}
+.eyebrow {
+  color:#c5d3b9;
+  font-size:12px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+.hero h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(38px,7vw,70px);
+  font-weight:normal;
+  line-height:1.15;
+  margin:24px 0;
+}
+.hero p {
+  color:#d9e0d4;
+  max-width:620px;
+}
+.hero-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-top:50px;
+  border-top:1px solid #718575;
+  padding-top:22px;
+}
+.hero-bottom span {
+  font-size:12px;
+  letter-spacing:1px;
+}
+.container {
+  max-width:1080px;
+  margin:auto;
+  padding:55px 22px;
+}
+.section {
+  margin-bottom:55px;
+}
+.section-head {
+  display:flex;
+  gap:18px;
+  align-items:baseline;
+  border-bottom:1px solid #d7dbd1;
+  padding-bottom:14px;
+  margin-bottom:25px;
+}
+.number {
+  color:var(--sage);
+  font-size:14px;
+  letter-spacing:2px;
+}
+h2 {
+  color:var(--green);
+  font-family:Georgia,serif;
+  font-size:29px;
+  font-weight:normal;
+}
+.intro {
+  background:var(--white);
+  padding:30px;
+  border-radius:4px;
+  border-left:4px solid var(--sage);
+}
+.profile {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:1px;
+  background:#e1e5dc;
+  border:1px solid #e1e5dc;
+}
+.profile div {
+  background:var(--white);
+  padding:20px;
+}
+.profile small {
+  color:var(--muted);
+  display:block;
+  margin-bottom:5px;
+}
+.profile strong {color:var(--green)}
+.lab-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+}
+.lab-card {
+  background:var(--white);
+  padding:26px;
+  border:1px solid #e2e5dc;
+  transition:.2s;
+}
+.lab-card:hover {
+  transform:translateY(-4px);
+  border-color:var(--sage);
+}
+.lab-card .lab-no {
+  color:var(--sage);
+  font-size:12px;
+  letter-spacing:2px;
+}
+.lab-card h3 {
+  font-family:Georgia,serif;
+  color:var(--green);
+  font-size:23px;
+  font-weight:normal;
+  margin:12px 0;
+}
+.lab-card p {
+  font-size:14px;
+  color:var(--muted);
+  min-height:65px;
+}
+.lab-card a {
+  display:inline-block;
+  margin-top:18px;
+  color:var(--green);
+  font-size:13px;
+  font-weight:bold;
+  text-decoration:none;
+  border-bottom:1px solid var(--sage);
+}
+.skills {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.skill {
+  padding:23px;
+  background:#e9ede4;
+}
+.skill h3 {
+  color:var(--green);
+  margin-bottom:10px;
+  font-size:17px;
+}
+.skill p {font-size:14px}
+.reflection {
+  background:var(--green);
+  color:#f6f5ed;
+  padding:32px;
+}
+.reflection h3 {
+  font-family:Georgia,serif;
+  font-weight:normal;
+  font-size:24px;
+  margin-bottom:15px;
+}
+.reflection p {color:#e0e6dc;font-size:14px}
+footer {
+  background:#24382c;
+  color:#dce3d8;
+  text-align:center;
+  padding:30px 20px;
+  font-size:12px;
+}
+footer a {color:#c5d3b9}
+@media(max-width:600px) {
+  nav {padding:15px 5%;flex-wrap:wrap;gap:12px}
+  nav a {margin-left:9px;font-size:11px}
+  .hero {padding:60px 7%}
+  .container {padding:40px 18px}
+  .section-head h2 {font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="brand">KO. / JAVASCRIPT</div>
+  <div>
+    <a href="#overview">Tổng quan</a>
+    <a href="#labs">Lộ trình</a>
+    <a href="#skills">Kỹ năng</a>
+    <a href="#reflection">Tổng kết</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">Personal Learning Portfolio · UEH</div>
+  <h1>JavaScript<br>Learning Journey.</h1>
+  <p>
+    Hành trình khám phá JavaScript thông qua ba bài thực hành,
+    từ nền tảng ngôn ngữ đến xây dựng các chức năng tương tác
+    trong ứng dụng thương mại điện tử.
+  </p>
+  <div class="hero-bottom">
+    <span>DƯƠNG THỊ KIM OANH</span>
+    <span>STUDENT ID · 89244020158</span>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="section" id="overview">
+  <div class="section-head">
+    <span class="number">01 /</span>
+    <h2>Tổng quan</h2>
+  </div>
+  <div class="intro">
+    <p>
+      Chào mừng đến với không gian học tập của Dương Thị Kim Oanh.
+      Website này được xây dựng nhằm hệ thống hóa quá trình học tập,
+      thực hành và ứng dụng JavaScript trong môn Phát triển ứng dụng
+      Thương mại điện tử.
+    </p>
+    <br>
+    <p>
+      Thông qua ba bài Lab 08, Lab 09 và Lab 10, tôi từng bước
+      tiếp cận ngôn ngữ JavaScript, tìm hiểu cách thao tác với
+      cấu trúc HTML và xây dựng các tương tác trên website.
+    </p>
+  </div>
+  <br>
+  <div class="profile">
+    <div><small>HỌ VÀ TÊN</small><strong>Dương Thị Kim Oanh</strong></div>
+    <div><small>MÃ SỐ SINH VIÊN</small><strong>89244020158</strong></div>
+    <div><small>HỌC PHẦN</small><strong>Phát triển ứng dụng TMĐT</strong></div>
+    <div><small>TRƯỜNG</small><strong>Đại học Kinh tế TP.HCM (UEH)</strong></div>
+    <div><small>GITHUB</small><strong><a href="https://github.com/dgoanhfms-pixel">dgoanhfms-pixel</a></strong></div>
+    <div><small>LỚP HỌC PHẦN</small><strong>Đang cập nhật</strong></div>
+  </div>
+</section>
+
+<section class="section" id="labs">
+  <div class="section-head">
+    <span class="number">02 /</span>
+    <h2>Lộ trình thực hành</h2>
+  </div>
+  <div class="lab-grid">
+    <article class="lab-card">
+      <div class="lab-no">LAB 08 · FOUNDATIONS</div>
+      <h3>Language Foundations</h3>
+      <p>Tìm hiểu cú pháp, biến, kiểu dữ liệu, hàm, mảng và đối tượng trong JavaScript.</p>
+      <a href="Lab08/">EXPLORE LAB 08 →</a>
+    </article>
+    <article class="lab-card">
+      <div class="lab-no">LAB 09 · INTERACTION</div>
+      <h3>DOM and Events</h3>
+      <p>Truy xuất phần tử HTML, thay đổi nội dung và xử lý sự kiện người dùng.</p>
+      <a href="Lab09/">EXPLORE LAB 09 →</a>
+    </article>
+    <article class="lab-card">
+      <div class="lab-no">LAB 10 · JQUERY</div>
+      <h3>JavaScript and jQuery</h3>
+      <p>Sử dụng jQuery Selectors, Events, thao tác DOM, Animation và GET Requests.</p>
+      <a href="Lab10/">EXPLORE LAB 10 →</a>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="section-head">
+    <span class="number">03 /</span>
+    <h2>Kiến thức & Kỹ năng</h2>
+  </div>
+  <div class="skills">
+    <div class="skill">
+      <h3>01. JavaScript Fundamentals</h3>
+      <p>Hiểu cú pháp, biến, kiểu dữ liệu, hàm, String, Date, Array và Object.</p>
+    </div>
+    <div class="skill">
+      <h3>02. DOM Manipulation</h3>
+      <p>Biết cách lựa chọn, đọc, cập nhật và tạo các phần tử HTML.</p>
+    </div>
+    <div class="skill">
+      <h3>03. Events & Forms</h3>
+      <p>Tìm hiểu xử lý sự kiện và kiểm tra dữ liệu người dùng nhập vào biểu mẫu.</p>
+    </div>
+    <div class="skill">
+      <h3>04. jQuery & AJAX</h3>
+      <p>Tiếp cận thư viện jQuery, hiệu ứng hoạt ảnh và xử lý GET Requests.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reflection">
+  <div class="section-head">
+    <span class="number">04 /</span>
+    <h2>Tự đánh giá & Ứng dụng thực tiễn</h2>
+  </div>
+  <div class="reflection">
+    <h3>Learning through practice.</h3>
+    <p>
+      Qua quá trình thực hành, tôi nhận thấy JavaScript là một
+      công cụ quan trọng giúp website trở nên linh hoạt và có
+      tính tương tác cao. Các kiến thức về biến, hàm và cấu trúc
+      dữ liệu tạo nền tảng cho việc xây dựng chương trình.
+      Bên cạnh đó, DOM và Events giúp tôi hiểu cách website
+      phản hồi trước thao tác của người dùng. Việc tìm hiểu
+      jQuery cũng mở rộng khả năng thao tác phần tử và tạo
+      hiệu ứng giao diện. Trong ứng dụng thương mại điện tử,
+      những kỹ thuật này có thể được vận dụng để kiểm tra biểu mẫu,
+      cập nhật thông tin sản phẩm và hỗ trợ tương tác giỏ hàng.
+      Tôi cần tiếp tục rèn luyện tư duy logic, kỹ năng gỡ lỗi
+      và khả năng tổ chức mã nguồn để phát triển các website
+      hoàn chỉnh hơn.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>DƯƠNG THỊ KIM OANH · 89244020158</p>
+  <p>PHÁT TRIỂN ỨNG DỤNG THƯƠNG MẠI ĐIỆN TỬ · UEH</p>
+  <p>© 2026 · JAVASCRIPT LEARNING PORTFOLIO</p>
+  <p><a href="https://github.com/dgoanhfms-pixel">GitHub Profile</a></p>
+</footer>
+
+</body>
+</html>
+
